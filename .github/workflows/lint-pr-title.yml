@@ -3,11 +3,16 @@ name: Lint PR title
 # Call this by uses: launchdarkly/gh-actions/.github/workflows/lint-pr-title.yml@main
 # Use the following dispatch configuration:
 # on:
-#   pull_request_target:
+#   pull_request:
 #     types:
 #       - opened
 #       - edited
 #       - synchronize
+#
+# Do not use pull_request_target. GitHub blocks it in public repositories by
+# default, and the run then fails at startup without a check on the PR. This
+# workflow only reads the PR title, so the read-only pull_request token is
+# enough, also for PRs from forks.
 
 on:
   workflow_call:
