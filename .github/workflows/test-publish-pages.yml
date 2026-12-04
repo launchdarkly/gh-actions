@@ -1,0 +1,72 @@
+name: Test publish-pages
+
+on:
+  pull_request:
+    paths:
+      - 'actions/publish-pages/**'
+      - '.github/workflows/test-publish-pages.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'actions/publish-pages/**'
+      - '.github/workflows/test-publish-pages.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        output_path: ['.', './', 'docs', 'docs/']
+        first_publish: [false]
+        include:
+          - output_path: 'docs'
+            first_publish: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check cleanup and unchanged publishes
+        env:
+          OUT_PATH: ${{ matrix.output_path }}
+          FIRST_PUBLISH: ${{ matrix.first_publish }}
+          DOCS_PATH: input
+          PAGES_BRANCH: gh-pages
+        run: |
+          script="$PWD/actions/publish-pages/publish-doc.sh"
+          workspace="$(mktemp -d)"
+          trap 'rm -rf -- "$workspace"' EXIT
+          cd "$workspace"
+          git init --bare -b "$PAGES_BRANCH" remote.git
+          git clone remote.git gh-pages
+
+          mkdir -p "$DOCS_PATH" "gh-pages/$OUT_PATH"
+          echo new > "$DOCS_PATH/index.html"
+          echo hidden > "$DOCS_PATH/.nojekyll"
+          if [ "$FIRST_PUBLISH" != true ]; then
+            echo stale > "gh-pages/$OUT_PATH/obsolete.html"
+          fi
+          mkdir gh-pages/docs-other
+          echo sibling > gh-pages/docs-other/index.html
+          git -C gh-pages add .
+          git -C gh-pages -c user.name=Test -c user.email=test@example.com commit -m "Seed old docs"
+          git -C gh-pages push origin "$PAGES_BRANCH"
+
+          CI=true bash -e -c 'source "$1"' _ "$script"
+          test ! -e "gh-pages/$OUT_PATH/obsolete.html"
+          cmp "$DOCS_PATH/index.html" "gh-pages/$OUT_PATH/index.html"
+          cmp "$DOCS_PATH/.nojekyll" "gh-pages/$OUT_PATH/.nojekyll"
+          case "$OUT_PATH" in
+            .|./) test ! -e gh-pages/docs-other/index.html ;;
+            *) test "$(cat gh-pages/docs-other/index.html)" = sibling ;;
+          esac
+          after_publish="$(git -C remote.git rev-parse "$PAGES_BRANCH")"
+          test "$after_publish" = "$(git -C gh-pages rev-parse HEAD)"
+
+          CI=true bash -e -c 'source "$1"' _ "$script"
+          test "$after_publish" = "$(git -C gh-pages rev-parse HEAD)"
+          test "$after_publish" = "$(git -C remote.git rev-parse "$PAGES_BRANCH")"
+          echo "PASS: $OUT_PATH cleanup, path isolation, and unchanged publish (first publish: ${FIRST_PUBLISH:-false})"

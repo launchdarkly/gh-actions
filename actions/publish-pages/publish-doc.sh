@@ -12,15 +12,12 @@ if [ -n "${CI:-}" ]; then
   git config --local user.name "github-actions[bot]"
 fi
 
-# Grep returns a non-zero exit code for no matches, so we want to ingore it.
-set +e
-existing_doc=$(git ls-files | grep -c "^$OUT_PATH/")
-set -e
+out_pathspec=":(literal)$OUT_PATH"
+existing_docs=$(git ls-files -- "$out_pathspec")
 
-if [ "$existing_doc" != "0" ]; then
+if [ -n "$existing_docs" ]; then
   echo "There are existing docs; removing them."
-  git rm -r "$OUT_PATH"
-  git commit -m "chore: Removed old docs for $OUT_PATH"
+  git rm -r -- "$out_pathspec"
 else
   echo "There are no existing docs; skipping removal."
 fi
@@ -31,7 +28,12 @@ mkdir -p "$OUT_PATH"
 # copied as well.
 cp -R "$full_input_path"/. "$OUT_PATH"/
 
-git add "$OUT_PATH"
+git add -- "$out_pathspec"
+
+if git diff --cached --quiet; then
+  echo "Docs are unchanged; skipping publish."
+  exit 0
+fi
 
 git commit -m "chore: Updating docs for $OUT_PATH"
 
