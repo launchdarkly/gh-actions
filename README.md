@@ -20,6 +20,7 @@ Pin each action to its own tag:
 | [publish-pages](./actions/publish-pages/README.md)                   | Publishes documentation to Github Pages.      |
 | [release-secrets](./actions/release-secrets/README.md)               | Retrieve secrets from AWS Secrets Manager.    |
 | [rust-eol-versions](./actions/rust-eol-versions/README.md)           | Report a Rust release to use as an MSRV.      |
+| [send-slack-message](./actions/send-slack-message/README.md)         | Post one message to a Slack channel.          |
 | [sign-dlls](./actions/sign-dlls/README.md)                           | Sign dotnet DLL (assembly) files.             |
 | [verify-hello-apps](./actions/verify-hello-app/README.md)            | Run shared quality-checks for hello-apps.     |
 
