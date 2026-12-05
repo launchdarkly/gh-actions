@@ -1,5 +1,5 @@
-name: 'Send Slack Message'
-description: 'Post one message to a Slack channel with a bot token'
+name: 'Notify Release Failure'
+description: 'Post a Slack message when a release fails'
 inputs:
   token:
     description: 'Slack bot token. The bot needs the chat:write scope.'

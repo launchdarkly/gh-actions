@@ -20,6 +20,12 @@
       "initial-version": "0.1.0",
       "bump-minor-pre-major": true
     },
+    "actions/notify-release-failure": {
+      "release-type": "simple",
+      "package-name": "notify-release-failure",
+      "initial-version": "0.1.0",
+      "bump-minor-pre-major": true
+    },
     "actions/persistent-stores": {
       "release-type": "simple",
       "package-name": "persistent-stores"
@@ -35,12 +41,6 @@
     "actions/rust-eol-versions": {
       "release-type": "simple",
       "package-name": "rust-eol-versions",
-      "initial-version": "0.1.0",
-      "bump-minor-pre-major": true
-    },
-    "actions/send-slack-message": {
-      "release-type": "simple",
-      "package-name": "send-slack-message",
       "initial-version": "0.1.0",
       "bump-minor-pre-major": true
     },

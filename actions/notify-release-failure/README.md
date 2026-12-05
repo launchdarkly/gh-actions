@@ -1,6 +1,7 @@
-# send-slack-message
+# notify-release-failure
 
-Posts one message to a Slack channel with a bot token.
+Posts a Slack message when a release fails, using a bot token.
+For a general Slack message, use [`slackapi/slack-github-action`][slack-action] directly.
 
 The action wraps [`slackapi/slack-github-action`][slack-action] with the `chat.postMessage` method.
 The step fails when Slack returns `ok: false`.
@@ -41,7 +42,7 @@ jobs:
     if: failure()
     runs-on: ubuntu-latest
     steps:
-      - uses: launchdarkly/gh-actions/actions/send-slack-message@send-slack-message/v0.1.0
+      - uses: launchdarkly/gh-actions/actions/notify-release-failure@notify-release-failure/v0.1.0
         with:
           token: ${{ secrets.SLACK_APP_TOKEN }}
           channel: C0123456789
@@ -50,7 +51,7 @@ jobs:
 To post custom text:
 
 ```yaml
-      - uses: launchdarkly/gh-actions/actions/send-slack-message@send-slack-message/v0.1.0
+      - uses: launchdarkly/gh-actions/actions/notify-release-failure@notify-release-failure/v0.1.0
         with:
           token: ${{ secrets.SLACK_APP_TOKEN }}
           channel: C0123456789
