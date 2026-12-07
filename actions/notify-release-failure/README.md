@@ -12,7 +12,9 @@ The step fails when Slack returns `ok: false`.
 |-----------|----------|-----------------------------------------------------------------------------|
 | `token`   | yes      | Slack bot token. The bot needs the `chat:write` scope.                      |
 | `channel` | yes      | Slack channel ID or name.                                                   |
-| `text`    | no       | The full message. When empty, the default message below is posted.          |
+| `text`    | no       | Optional. Replaces the default message. The default is shown below.         |
+
+Pass `token` from a secret, for example `${{ secrets.SLACK_APP_TOKEN }}`, so GitHub masks it in logs.
 
 The default message is:
 

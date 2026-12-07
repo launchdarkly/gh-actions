@@ -9,7 +9,7 @@ inputs:
     required: true
   text:
     description: >-
-      The full message text. When empty, the action posts "Release failed in
+      Optional. Replaces the default message. The default is "Release failed in
       <repo> (<workflow>): <run link>".
     required: false
     default: ''
