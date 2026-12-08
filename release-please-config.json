@@ -20,9 +20,9 @@
       "initial-version": "0.1.0",
       "bump-minor-pre-major": true
     },
-    "actions/notify-release-failure": {
+    "actions/notify-workflow-failure": {
       "release-type": "simple",
-      "package-name": "notify-release-failure",
+      "package-name": "notify-workflow-failure",
       "initial-version": "0.1.0",
       "bump-minor-pre-major": true
     },
