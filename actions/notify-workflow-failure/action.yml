@@ -12,6 +12,26 @@ runs:
   using: composite
 
   steps:
+    # Slack mrkdwn uses &, < and > as control characters, so escape them in the
+    # link text. Newlines become spaces to keep the output on one line. The
+    # backslash before & stops bash 5.2+ from reading & as the match.
+    - name: 'Build the message'
+      id: message
+      shell: bash
+      env:
+        WORKFLOW_NAME: ${{ github.workflow }}
+        REPOSITORY: ${{ github.repository }}
+        SERVER_URL: ${{ github.server_url }}
+        RUN_ID: ${{ github.run_id }}
+      run: |
+        name="${WORKFLOW_NAME//$'\r'/ }"
+        name="${name//$'\n'/ }"
+        name=${name//&/\&amp;}
+        name=${name//</\&lt;}
+        name=${name//>/\&gt;}
+        run_url="${SERVER_URL}/${REPOSITORY}/actions/runs/${RUN_ID}"
+        printf 'text=Workflow failed in %s: <%s|%s>\n' "$REPOSITORY" "$run_url" "$name" >> "$GITHUB_OUTPUT"
+
     # toJSON() turns each value into a JSON string. JSON strings are valid YAML
     # scalars, so quotes, colons, and newlines in a value cannot change the payload.
     - name: 'Post the message'
@@ -22,4 +42,4 @@ runs:
         errors: true
         payload: |
           channel: ${{ toJSON(inputs.channel) }}
-          text: ${{ toJSON(format('Workflow failed in {0} ({1}): {2}/{0}/actions/runs/{3}', github.repository, github.workflow, github.server_url, github.run_id)) }}
+          text: ${{ toJSON(steps.message.outputs.text) }}

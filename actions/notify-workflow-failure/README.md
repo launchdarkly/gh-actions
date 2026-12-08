@@ -19,8 +19,10 @@ Pass `token` from a secret, for example `${{ secrets.SLACK_APP_TOKEN }}`, so Git
 The message is fixed:
 
 ```
-Workflow failed in <repo> (<workflow>): <server_url>/<repo>/actions/runs/<run_id>
+Workflow failed in <repo>: <workflow>
 ```
+
+The workflow name is a link to the run.
 
 ## Channel access
 
