@@ -1,0 +1,25 @@
+name: 'Notify Workflow Failure'
+description: 'Post a Slack message when a workflow fails'
+inputs:
+  token:
+    description: 'Slack bot token. The bot needs the chat:write scope.'
+    required: true
+  channel:
+    description: 'Slack channel ID or name. The bot must be a member of the channel.'
+    required: true
+
+runs:
+  using: composite
+
+  steps:
+    # toJSON() turns each value into a JSON string. JSON strings are valid YAML
+    # scalars, so quotes, colons, and newlines in a value cannot change the payload.
+    - name: 'Post the message'
+      uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+      with:
+        method: chat.postMessage
+        token: ${{ inputs.token }}
+        errors: true
+        payload: |
+          channel: ${{ toJSON(inputs.channel) }}
+          text: ${{ toJSON(format('Workflow failed in {0} ({1}): {2}/{0}/actions/runs/{3}', github.repository, github.workflow, github.server_url, github.run_id)) }}
