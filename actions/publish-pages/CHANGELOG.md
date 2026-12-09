@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/launchdarkly/gh-actions/compare/publish-pages-v1.0.4...publish-pages/v1.0.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* Handle root and unchanged publish-pages deployments ([#140](https://github.com/launchdarkly/gh-actions/issues/140)) ([c84ae3e](https://github.com/launchdarkly/gh-actions/commit/c84ae3e21fb49b152d1ad3c40eb944f498343846))
+
 ## [1.0.4](https://github.com/launchdarkly/gh-actions/compare/publish-pages-v1.0.3...publish-pages-v1.0.4) (2026-11-17)
 
 
