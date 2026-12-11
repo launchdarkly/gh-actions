@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/launchdarkly/gh-actions/compare/release-secrets-v1.2.2...release-secrets/v1.2.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* bump Vite to 8.2.6 for dependency security ([#144](https://github.com/launchdarkly/gh-actions/issues/144)) ([dae840d](https://github.com/launchdarkly/gh-actions/commit/dae840d114e7fbc0bb6f361df0ecb22f7a065c29))
+
 ## [1.2.2](https://github.com/launchdarkly/gh-actions/compare/release-secrets-v1.2.1...release-secrets-v1.2.2) (2026-11-18)
 
 
