@@ -20,7 +20,8 @@
     "@aws-sdk/client-ssm": "^3.1067.0"
   },
   "resolutions": {
-    "fast-xml-parser": "5.12.1"
+    "fast-xml-parser": "5.12.1",
+    "node-gyp/tar": "7.5.24"
   },
   "devDependencies": {
     "@types/node": "^25.9.3",
